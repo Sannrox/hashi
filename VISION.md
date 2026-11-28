@@ -14,7 +14,7 @@ Hashi (橋, bridge) is a standalone connector engine. It bridges plant floors, d
 ## Roadmap
 1. **v0.1 MVP:** connector runtime and contract; pluggable sinks and store-and-forward; OPC UA, MQTT and Modbus; historian backfill and live tail (OPC UA Historical Access and MySQL mapping); MySQL CDC; schema discovery and drift quarantine; conformance and soak harness against containerized simulators; health, metrics, diagnostics, offline packaging and the default-build license gate.
 2. **v0.2:** PostgreSQL CDC; write-back to OPC UA and MQTT behind caller approval.
-3. **Later:** REST historian adapter; more historians and fieldbus gateways; connector hot reload; horizontal partitioning of large sources.
+3. **Later:** REST historian adapter; more historians and fieldbus gateways ([ADS over AMS/TCP](docs/decisions/0003-ads-over-ams-tcp.md)); connector hot reload; horizontal partitioning of large sources.
 
 ## v0.1 acceptance coverage
 
