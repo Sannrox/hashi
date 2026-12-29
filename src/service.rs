@@ -81,20 +81,21 @@ struct LazySink {
 
 impl LazySink {
     fn sink(&mut self) -> Result<&mut dyn Sink, DeliverError> {
-        if self.open.is_none() {
-            let dir = self.spec.dir();
-            let lock = lock_sink_dir(dir, self.ttl)
-                .map_err(|error| DeliverError::Transient(error.message))?;
-            let mut sink = open_file_sink(&self.spec)
-                .map_err(|error| DeliverError::Transient(error.message))?;
-            if self.token > 0 {
-                sink.admit(self.token)?;
+        let (sink, lock) = match &mut self.open {
+            Some(open) => open,
+            slot @ None => {
+                let lock = lock_sink_dir(self.spec.dir(), self.ttl)
+                    .map_err(|error| DeliverError::Transient(error.message))?;
+                let mut sink = open_file_sink(&self.spec)
+                    .map_err(|error| DeliverError::Transient(error.message))?;
+                if self.token > 0 {
+                    sink.admit(self.token)?;
+                }
+                slot.insert((sink, lock))
             }
-            self.open = Some((sink, lock));
-        }
-        let open = self.open.as_mut().expect("opened above");
-        open.1.renew().map_err(dir_lock_err)?;
-        Ok(&mut *open.0)
+        };
+        lock.renew().map_err(dir_lock_err)?;
+        Ok(&mut **sink)
     }
 }
 
