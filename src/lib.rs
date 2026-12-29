@@ -5,6 +5,13 @@
 //! sinks (JSON Lines, Parquet, Kafka-compatible, platform SDK) plus a
 //! store-and-forward buffer.
 
+// Library code returns errors instead of panicking. `not(test)` exempts unit
+// tests; the binary and integration tests are separate crates.
+#![cfg_attr(
+    not(test),
+    deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, unsafe_code)
+)]
+
 pub mod buffer;
 pub mod checkpoint;
 pub mod config;

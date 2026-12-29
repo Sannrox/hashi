@@ -117,6 +117,10 @@ pub struct Cursor {
 }
 
 impl Cursor {
+    #[expect(
+        clippy::expect_used,
+        reason = "only integers and strings, so serializing to memory cannot fail"
+    )]
     fn encode(&self) -> String {
         serde_json::to_string(self).expect("a cursor serializes")
     }
@@ -215,6 +219,10 @@ impl Page {
         // the same, and a page that differs since (a last page that reaches
         // further, a snapshot taken again) gets a new name rather than a
         // conflicting one.
+        #[expect(
+            clippy::expect_used,
+            reason = "no floats, and every map is keyed by strings, so serializing to memory cannot fail"
+        )]
         let contents = sha256(&serde_json::to_vec(&records).expect("records serialize"));
         let idempotency_key = format!(
             "hashi-outbox-{}",
@@ -247,6 +255,10 @@ impl Page {
         page
     }
 
+    #[expect(
+        clippy::expect_used,
+        reason = "no floats, and every map is keyed by strings, so serializing to memory cannot fail"
+    )]
     pub fn canonical_digest(&self) -> String {
         let canonical = Canonical {
             contract_version: &self.contract_version,

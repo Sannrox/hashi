@@ -203,7 +203,9 @@ and variables; use `PascalCase` for types and traits; use
 `SCREAMING_SNAKE_CASE` for constants. Prefer explicit fail-closed checks
 (missing credentials, unreadable checkpoints, sink nack, schema drift) over
 silent degradation. Keep the CLI thin; put logic in the library so tests and
-hosts can embed the engine without shelling out.
+hosts can embed the engine without shelling out. Library code never calls
+`unwrap`, `expect` or `panic!` and has no `unsafe`; `src/lib.rs` denies them,
+and a site that must stay carries `#[expect(<lint>, reason = "...")]`.
 
 ## Testing Guidelines
 
